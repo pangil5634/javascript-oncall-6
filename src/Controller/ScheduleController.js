@@ -16,5 +16,12 @@ export class ScheduleController {
     const [weekdayPeople, weekendPeople] = await this.#ioService.readPeople();
 
     this.#dayList = this.#scheduleService.createDays(monthAndDate);
+
+    this.#dayList = this.#scheduleService.savePerson(
+      this.#dayList,
+      monthAndDate[0],
+      weekdayPeople,
+      weekendPeople,
+    );
   }
 }

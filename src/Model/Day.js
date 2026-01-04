@@ -5,11 +5,18 @@ export class Day {
   #special; // ex. false
 
   constructor(date, day) {
-    this.#date = date;
+    this.#date = date.toString();
     this.#day = day;
   }
 
   print() {
     console.log(this.#date, this.#day);
+  }
+
+  get day() {
+    return this.#day;
+  }
+  get date() {
+    return this.#date;
   }
 }

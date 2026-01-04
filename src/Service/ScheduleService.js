@@ -1,3 +1,4 @@
+import { DAY_MAP, SPECIAL_DAYS } from '../Constants/schedule.js';
 import { Day } from '../Model/Day.js';
 
 export class ScheduleService {
@@ -51,15 +52,45 @@ export class ScheduleService {
   }
 
   getDateIndex(date) {
-    let dayMap = new Map([
-      ['일', 0],
-      ['월', 1],
-      ['화', 2],
-      ['수', 3],
-      ['목', 4],
-      ['금', 5],
-      ['토', 6],
-    ]);
-    return dayMap.get(date);
+    return DAY_MAP.get(date);
+  }
+
+  /*
+
+  */
+
+  savePerson(dayList, month, weekdayPeople, weekendPeople) {
+    // 1.
+    // 1-1. 해당 월의 법정 공휴일 구하기
+    const specialDays = SPECIAL_DAYS.get(month);
+
+    let personIndexWeekDay = 0;
+    let personIndexWeekEnd = 0;
+    let keepName = '';
+
+    let newdayList = [];
+
+    // 2. 각 객체마다 반복해서 인원 배치하기
+    for (const day of dayList) {
+      let saveName = '';
+      const dayIndex = DAY_MAP.get(day.day);
+
+      // 2-1. 평일 여부 구하기
+      let isWeekday = true; // 평일
+
+      if (dayIndex === 0 || dayIndex === 6) {
+        isWeekday = false; // 주말 = 휴일
+      }
+
+      const isSpecial = specialDays.includes(day.date);
+      if (isSpecial) {
+        isWeekday = false; // 법정공휴일 = 휴일
+      }
+
+      // console.log(
+      //   `${month}월 ${day.date}일 ${day.day}${isSpecial ? '(휴일)' : ''}`,
+      // );
+    }
+    return dayList;
   }
 }
