@@ -67,8 +67,7 @@ export class ScheduleService {
     let personIndexWeekDay = 0;
     let personIndexWeekEnd = 0;
     let keepName = '';
-
-    let newdayList = [];
+    let afterName = '';
 
     // 2. 각 객체마다 반복해서 인원 배치하기
     for (const day of dayList) {
@@ -85,10 +84,79 @@ export class ScheduleService {
       const isSpecial = specialDays.includes(day.date);
       if (isSpecial) {
         isWeekday = false; // 법정공휴일 = 휴일
+        day.setIsSpecial(true);
       }
 
+      // 2-2. Keep된 사용자가 있을 경우, 해당 이름으로 저장
+      if (keepName !== '') {
+        day.setPerson(keepName);
+        keepName = '';
+        if (isWeekday) {
+          if (personIndexWeekDay === weekdayPeople.length - 1) {
+            personIndexWeekDay = 0;
+          } else {
+            personIndexWeekDay++;
+          }
+        } else {
+          if (personIndexWeekEnd === weekendPeople.length - 1) {
+            personIndexWeekEnd = 0;
+          } else {
+            personIndexWeekEnd++;
+          }
+        }
+        // console.log(
+        //   `${month}월 ${day.date}일 ${day.day}${isSpecial ? '(휴일)' : ''} ${
+        //     day.person
+        //   }`,
+        // );
+        continue;
+      }
+
+      // 2-3. Keep된 사용자가 없을 경우, 목록에서 추출해서 뽑기
+      if (isWeekday) {
+        saveName = weekdayPeople[personIndexWeekDay];
+        if (personIndexWeekDay === weekdayPeople.length - 1) {
+          personIndexWeekDay = 0;
+        } else {
+          personIndexWeekDay++;
+        }
+        afterName = weekdayPeople[personIndexWeekDay];
+      } else {
+        saveName = weekendPeople[personIndexWeekEnd];
+
+        if (personIndexWeekEnd === weekendPeople.length - 1) {
+          personIndexWeekEnd = 0;
+        } else {
+          personIndexWeekEnd++;
+        }
+        afterName = weekendPeople[personIndexWeekEnd];
+      }
+
+      if (day.date === '1') {
+        day.setPerson(saveName);
+        // console.log(
+        //   `${month}월 ${day.date}일 ${day.day}${isSpecial ? '(휴일)' : ''} ${
+        //     day.person
+        //   }`,
+        // );
+        continue;
+      }
+
+      // 2-4. 현재 저장할 이름과 전 날 근무자 이름이 같은지 확인하기
+      const beforeDay = dayList[Number(day.date) - 2];
+
+      const beforeName = beforeDay.person;
+      if (beforeName === saveName) {
+        keepName = saveName;
+        saveName = afterName;
+      }
+
+      day.setPerson(saveName);
+
       // console.log(
-      //   `${month}월 ${day.date}일 ${day.day}${isSpecial ? '(휴일)' : ''}`,
+      //   `${month}월 ${day.date}일 ${day.day}${isSpecial ? '(휴일)' : ''} ${
+      //     day.person
+      //   }`,
       // );
     }
     return dayList;

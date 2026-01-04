@@ -2,7 +2,7 @@ export class Day {
   #date; // ex. 1
   #day; // ex. 월
   #person; // ex. 광일
-  #special; // ex. false
+  #isSpecial; // ex. false
 
   constructor(date, day) {
     this.#date = date.toString();
@@ -18,5 +18,17 @@ export class Day {
   }
   get date() {
     return this.#date;
+  }
+
+  get person() {
+    return this.#person;
+  }
+
+  setPerson(name) {
+    this.#person = name;
+  }
+
+  setIsSpecial(isSpecial) {
+    this.#isSpecial = isSpecial;
   }
 }
