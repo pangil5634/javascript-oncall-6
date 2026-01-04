@@ -51,4 +51,13 @@ export class IOService {
     }
     return true;
   }
+
+  /*
+
+  */
+
+  async readWeekdayPeople() {
+    // 1. 사용자로부터 입력 받기
+    const originWeekdayPeople = await InputView.readWeekdayPeople();
+  }
 }

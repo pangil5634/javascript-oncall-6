@@ -5,4 +5,8 @@ export class InputView {
   static readMonthAndDate() {
     return Console.readLineAsync(INPUT_MESSAGES.MONTH_DATE);
   }
+
+  static readWeekdayPeople() {
+    return Console.readLineAsync(INPUT_MESSAGES.WEEKDAY_PEOPLE);
+  }
 }
