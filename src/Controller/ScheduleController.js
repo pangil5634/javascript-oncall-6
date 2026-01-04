@@ -23,5 +23,6 @@ export class ScheduleController {
       weekdayPeople,
       weekendPeople,
     );
+    this.#ioService.printResult(this.#dayList, monthAndDate[0]);
   }
 }

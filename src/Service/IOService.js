@@ -1,6 +1,7 @@
 import { Console } from '@woowacourse/mission-utils';
 import { ERROR_MESSAGES } from '../Constants/error.js';
 import { InputView } from '../View/InputView.js';
+import { OutputView } from '../View/OutputView.js';
 
 export class IOService {
   async readMonthAndDate() {
@@ -137,5 +138,9 @@ export class IOService {
       Console.print(ERROR_MESSAGES.NOTICE_MORE_PEOPLE);
       return false;
     }
+  }
+
+  printResult(dayList, month) {
+    OutputView.printResult(dayList, month);
   }
 }

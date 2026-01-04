@@ -60,8 +60,7 @@ export class ScheduleService {
   */
 
   savePerson(dayList, month, weekdayPeople, weekendPeople) {
-    // 1.
-    // 1-1. 해당 월의 법정 공휴일 구하기
+    // 1. 해당 월의 법정 공휴일 구하기
     const specialDays = SPECIAL_DAYS.get(month);
 
     let personIndexWeekDay = 0;
@@ -81,12 +80,13 @@ export class ScheduleService {
         isWeekday = false; // 주말 = 휴일
       }
 
-      const isSpecial = specialDays.includes(day.date);
-      if (isSpecial) {
-        isWeekday = false; // 법정공휴일 = 휴일
-        day.setIsSpecial(true);
+      if (specialDays) {
+        const isSpecial = specialDays.includes(day.date);
+        if (isSpecial) {
+          isWeekday = false; // 법정공휴일 = 휴일
+          day.setIsSpecial(true);
+        }
       }
-
       // 2-2. Keep된 사용자가 있을 경우, 해당 이름으로 저장
       if (keepName !== '') {
         day.setPerson(keepName);
