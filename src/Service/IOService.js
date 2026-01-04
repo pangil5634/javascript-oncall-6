@@ -57,9 +57,31 @@ export class IOService {
   */
 
   async readWeekdayPeople() {
-    // 1. 사용자로부터 입력 받기
-    const originWeekdayPeople = await InputView.readWeekdayPeople();
-    // 2. 입력 받은 문자열 분리하기
-    const weekdayPeople = this.separateString(originWeekdayPeople);
+    let weekdayPeople;
+
+    do {
+      // 1. 사용자로부터 입력 받기
+      const originWeekdayPeople = await InputView.readWeekdayPeople();
+
+      // 2. 입력 받은 문자열 분리하기
+      weekdayPeople = this.separateString(originWeekdayPeople);
+
+      // 3. 문자열 검증하기
+    } while (this.validatePeople(weekdayPeople) === false);
+  }
+
+  validatePeople(people) {
+    const peopleSet = new Set(people);
+    if (peopleSet.size !== people.length) {
+      Console.print(ERROR_MESSAGES.DUPLICATE_PEOPLE);
+      return false;
+    }
+
+    for (const person of people) {
+      if (person.length > 5) {
+        Console.print(ERROR_MESSAGES.NOT_RANGE_NAME_LENGTH);
+        return false;
+      }
+    }
   }
 }
