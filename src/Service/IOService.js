@@ -59,5 +59,7 @@ export class IOService {
   async readWeekdayPeople() {
     // 1. 사용자로부터 입력 받기
     const originWeekdayPeople = await InputView.readWeekdayPeople();
+    // 2. 입력 받은 문자열 분리하기
+    const weekdayPeople = this.separateString(originWeekdayPeople);
   }
 }
