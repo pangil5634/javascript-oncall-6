@@ -7,6 +7,6 @@ export class ScheduleController {
     this.#ioService = new IOService();
   }
   async readInputs() {
-    await this.#ioService.readDateAndDay();
+    await this.#ioService.readMonthAndDate();
   }
 }

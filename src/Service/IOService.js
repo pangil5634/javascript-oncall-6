@@ -2,42 +2,42 @@ import { ERROR_MESSAGES } from '../Constants/error.js';
 import { InputView } from '../View/InputView.js';
 
 export class IOService {
-  async readDateAndDay() {
+  async readMonthAndDate() {
     // 1. 사용자로부터 입력 받기
-    const originDateAndDay = await InputView.readDateAndDay();
+    const originDateAndDay = await InputView.readMonthAndDate();
 
     // 2. 입력 받은 문자열 분리하기
-    const dateAndDay = this.separateString(originDateAndDay);
+    const monthAndDate = this.separateString(originDateAndDay);
 
     // 3. 문자열 검증하기
-    this.validateDateAndDay(dateAndDay);
+    this.validateDateAndDay(monthAndDate);
 
     // 4. 반환하기
-    return dateAndDay;
+    return monthAndDate;
   }
 
   separateString(originString) {
     return originString.split(',').map((n) => n.trim());
   }
 
-  validateDateAndDay(dateAndDay) {
-    if (dateAndDay.length !== 2) {
+  validateDateAndDay(monthAndDate) {
+    if (monthAndDate.length !== 2) {
       throw new Error(ERROR_MESSAGES.NOT_RANGE_LENGTH);
     }
-    if (isNaN(dateAndDay[0])) {
+    if (isNaN(monthAndDate[0])) {
       throw new Error(ERROR_MESSAGES.IS_NOT_NUMBER);
     }
-    if ((dateAndDay[0] < 1) | (dateAndDay[0] > 12)) {
+    if ((monthAndDate[0] < 1) | (monthAndDate[0] > 12)) {
       throw new Error(ERROR_MESSAGES.NOT_RANGE_MONTH);
     }
-    if (this.checkErrorDay(dateAndDay[1])) {
+    if (this.checkErrorDATE(monthAndDate[1])) {
       throw new Error(ERROR_MESSAGES.NOT_RANGE_DAY);
     }
   }
 
-  checkErrorDay(day) {
-    const DAY = ['일', '월', '화', '수', '목', '금', '토'];
-    if (DAY.includes(day)) {
+  checkErrorDATE(date) {
+    const DATES = ['일', '월', '화', '수', '목', '금', '토'];
+    if (DATES.includes(date)) {
       return false;
     }
     return true;
