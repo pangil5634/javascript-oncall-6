@@ -15,6 +15,9 @@ export class IOService {
       // 3. 문자열 검증하기
     } while (this.validateDateAndDay(monthAndDate) === false);
 
+    // 줄바꿈
+    console.log();
+
     // 4. 반환하기
     return monthAndDate;
   }
@@ -56,6 +59,23 @@ export class IOService {
 
   */
 
+  async readPeople() {
+    let weekdayPeople;
+    let weekendPeople;
+
+    do {
+      // 1. 평일 비상 근무 순번 닉네임 입력 받기
+      weekdayPeople = await this.readWeekdayPeople();
+      console.log();
+
+      // 2. 휴일 비상 근무 순번 닉네임 입력 받기
+      weekendPeople = await this.readWeekendPeople();
+      if (weekendPeople !== false) console.log();
+    } while (weekendPeople === false);
+
+    return [weekdayPeople, weekendPeople];
+  }
+
   async readWeekdayPeople() {
     let weekdayPeople;
 
@@ -68,6 +88,8 @@ export class IOService {
 
       // 3. 문자열 검증하기
     } while (this.validatePeople(weekdayPeople) === false);
+
+    return weekdayPeople;
   }
 
   validatePeople(people) {
@@ -83,5 +105,20 @@ export class IOService {
         return false;
       }
     }
+  }
+
+  async readWeekendPeople() {
+    let weekendPeople;
+
+    // 1. 사용자로부터 입력 받기
+    const originWeekendPeople = await InputView.readWeekendPeople();
+
+    // 2. 입력 받은 문자열 분리하기
+    weekendPeople = this.separateString(originWeekendPeople);
+
+    // 3. 문자열 검증하기
+    if (this.validatePeople(weekendPeople) === false) return false;
+
+    return weekendPeople;
   }
 }

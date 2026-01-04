@@ -9,4 +9,8 @@ export class InputView {
   static readWeekdayPeople() {
     return Console.readLineAsync(INPUT_MESSAGES.WEEKDAY_PEOPLE);
   }
+
+  static readWeekendPeople() {
+    return Console.readLineAsync(INPUT_MESSAGES.WEEKEND_PEOPLE);
+  }
 }
