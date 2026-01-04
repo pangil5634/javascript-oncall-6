@@ -62,6 +62,7 @@ export class IOService {
   async readPeople() {
     let weekdayPeople;
     let weekendPeople;
+    let validateResult;
 
     do {
       // 1. 평일 비상 근무 순번 닉네임 입력 받기
@@ -71,7 +72,10 @@ export class IOService {
       // 2. 휴일 비상 근무 순번 닉네임 입력 받기
       weekendPeople = await this.readWeekendPeople();
       if (weekendPeople !== false) console.log();
-    } while (weekendPeople === false);
+
+      // 3. 전체 인원 검증하기
+      validateResult = this.validateAllPeople(weekdayPeople, weekendPeople);
+    } while (weekendPeople === false || validateResult === false);
 
     return [weekdayPeople, weekendPeople];
   }
@@ -120,5 +124,18 @@ export class IOService {
     if (this.validatePeople(weekendPeople) === false) return false;
 
     return weekendPeople;
+  }
+
+  validateAllPeople(weekdayPeople, weekendPeople) {
+    const allPeopleArr = weekdayPeople.concat(weekendPeople);
+    const allPeopleSet = new Set(allPeopleArr);
+    if (allPeopleSet.size < 5) {
+      Console.print(ERROR_MESSAGES.NOTICE_LESS_PEOPLE);
+      return false;
+    }
+    if (allPeopleSet.size > 35) {
+      Console.print(ERROR_MESSAGES.NOTICE_MORE_PEOPLE);
+      return false;
+    }
   }
 }
