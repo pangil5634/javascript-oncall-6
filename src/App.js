@@ -3,8 +3,9 @@ import { ScheduleController } from './Controller/ScheduleController.js';
 class App {
   async run() {
     const scheduleController = new ScheduleController();
-
-    await scheduleController.readInputs();
+    try {
+      await scheduleController.readInputs();
+    } catch (error) {}
   }
 }
 
